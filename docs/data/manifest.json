@@ -17,8 +17,8 @@
   "file": "data/county_watch.json",
   "title": "County hazard watch",
   "description": "Dryness level per county from FAO's Agricultural Stress Index (Warning at 25%+ of cropland stressed, Watch at 10–25%); flood and heat levels are Claude's reading of NOAA/FEWS NET and AGRHYMET bulletins.",
-  "updated": "2026-11-16T09:59:34Z",
-  "sha": "8747851715bea48f"
+  "updated": "2026-11-30T09:01:26Z",
+  "sha": "bc5fa43afaff8bf3"
  },
  "district_pop": {
   "file": "data/district_pop.json",
@@ -52,29 +52,29 @@
   "file": "data/fao_county.json",
   "title": "FAO drought indicators by county",
   "description": "Latest FAO ASIS Agricultural Stress Index, Vegetation Health Index and satellite rainfall (since 1 March and last 30 days, vs long-term average) for each county.",
-  "updated": "2026-11-16T09:59:34Z",
-  "sha": "192ed079b15bc9c7"
+  "updated": "2026-11-30T09:01:26Z",
+  "sha": "270fc58aec7262e7"
  },
  "fao_map": {
   "file": "data/fao_map.json",
   "title": "FAO crop stress map (1 km)",
   "description": "FAO ASIS Agricultural Stress Index for Liberia's cropland at 1 km, last 12 ten-day periods, plus Historic Agricultural Drought Frequency (1984–2025), as images built from FAO's map service.",
-  "updated": "2026-11-23T08:55:16Z",
-  "sha": "d3ca725e58999a7c"
+  "updated": "2026-11-30T09:01:26Z",
+  "sha": "b618bb9d794ca258"
  },
  "fao_map_areas": {
   "file": "data/fao_map_areas.json",
   "title": "Crop stress by county, district and clan (estimated)",
   "description": "Estimated from FAO's 1 km map for the latest 10 days: cropland in season, share stressed (25%+ class), average stress class, and drought frequency since 1984, per LISGIS county, district and clan.",
-  "updated": "2026-11-16T09:59:34Z",
-  "sha": "624ebe84b3217c4c"
+  "updated": "2026-11-30T09:01:26Z",
+  "sha": "1c3f2844aa1b6a88"
  },
  "fao_rain": {
   "file": "data/fao_rain.json",
   "title": "FAO rainfall every 10 days, 2026",
   "description": "Satellite rainfall estimate per county for each 10-day period of the current year, with the long-term average, from FAO ASIS.",
-  "updated": "2026-11-16T09:59:34Z",
-  "sha": "e5e27a0ba2827e4d"
+  "updated": "2026-11-30T09:01:26Z",
+  "sha": "f8c736888f37dad6"
  },
  "liberia_hazards": {
   "file": "data/liberia_hazards.json",
