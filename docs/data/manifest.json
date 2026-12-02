@@ -87,8 +87,8 @@
   "file": "data/nino_monthly.json",
   "title": "Monthly Niño anomalies this year",
   "description": "Monthly Niño 1+2, 3, 3.4 and 4 anomalies this year (OISST, 1991–2020 base), from CPC's sstoi.indices.",
-  "updated": "2026-11-12T02:45:00Z",
-  "sha": "6ec1ebc5f7942b4f"
+  "updated": "2026-12-02T19:39:35Z",
+  "sha": "593a64d60dfab3e1"
  },
  "nino_regions": {
   "file": "data/nino_regions.json",
@@ -129,8 +129,8 @@
   "file": "data/roni.json",
   "title": "RONI by season: 1997, 2015, 2023, 2026",
   "description": "NOAA CPC Relative Oceanic Niño Index (ERSST.v6) by 3-month season, from CPC's RONI.ascii.txt.",
-  "updated": "2026-11-12T02:45:00Z",
-  "sha": "a39385177195d0d2"
+  "updated": "2026-12-02T19:39:35Z",
+  "sha": "42c806d3e8fb842a"
  },
  "wind_zones": {
   "file": "data/wind_zones.json",
