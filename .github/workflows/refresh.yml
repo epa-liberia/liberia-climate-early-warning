@@ -6,13 +6,14 @@ on:
     - cron: "55 17 * * *"   # NOAA El Niño data, daily 17:55
     - cron: "23 7 * * 1"    # FAO drought data and 1 km crop stress map, Mondays 07:23
     - cron: "17 6 * * *"    # Heat index by district, daily 06:17
+    - cron: "47 16 * * *"   # Satellite fire activity (NASA FIRMS), daily 16:47, after the afternoon passes
   push:
     branches: [main]
     paths: ["scripts/build_heat.py"]   # a change to the heat script runs the heat refresh once
   workflow_dispatch:
     inputs:
       job:
-        description: "Which refresh to run: ocean, noaa, fao, heat or all"
+        description: "Which refresh to run: ocean, noaa, fao, heat, fire, fire_baseline or all"
         default: "all"
 
 permissions:
@@ -41,6 +42,7 @@ jobs:
             "55 17 * * *") J=noaa ;;
             "23 7 * * 1") J=fao ;;
             "17 6 * * *") J=heat ;;
+            "47 16 * * *") J=fire ;;
           esac
           [ "${{ github.event_name }}" = "push" ] && J=heat
           echo "job=${J:-all}" >> "$GITHUB_OUTPUT"
@@ -58,6 +60,14 @@ jobs:
       - name: Heat index by district
         if: steps.pick.outputs.job == 'heat' || steps.pick.outputs.job == 'all'
         run: python3 scripts/build_heat.py docs/data
+      - name: Satellite fire activity
+        if: steps.pick.outputs.job == 'fire' || steps.pick.outputs.job == 'all'
+        continue-on-error: true   # keeps fire_status.json, which says what went wrong
+        run: python3 scripts/build_fire.py docs/data
+      - name: Satellite fire normal (2012-2025)
+        if: steps.pick.outputs.job == 'fire_baseline'
+        continue-on-error: true
+        run: python3 scripts/build_fire.py docs/data baseline
       - name: Check data and stamp what changed
         run: python3 scripts/update_manifest.py
       - name: Rebuild the page
