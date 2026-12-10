@@ -49,15 +49,28 @@ rain_rows = [{"county": r["Province"], "date": r["Date"], "rain_mm": round(num(r
 ann_rows = [{"county": r["PROVINCE"], "year": int(r["YEAR"]), "asi_pct": round(num(r["DATA"]), 1)} for r in ann if r["PROVINCE"] and r["DATA"]]
 ann_rows.sort(key=lambda r: (r["county"], r["year"]))
 FLOOD_WATCH = {"Grand Cape Mount", "Bomi", "Montserrado", "Gbarpolu"}
+# Dryness comes from rainfall against normal; FAO's Agricultural Stress Index only covers cropland, so it is a separate crop-stress level.
+# Provisional thresholds (pending EPA/LiMet confirmation): Warning when the last 30 days are under 60% of normal AND the season
+# since 1 March is under 90%; Watch when the last 30 days are under 80% of normal.
+def dry_level(c):
+    a, b = c["rain_30d_pct"], c["rain_season_pct"]
+    if a is None or b is None: return "No data"
+    return "Warning" if a < 60 and b < 90 else "Watch" if a < 80 else "Low"
 watch = []
 for c in county:
     p = c["county"]
-    watch.append({"county": p, "dryness": c["level"],
-      "dryness_basis": f"FAO Agricultural Stress Index: {c['asi_pct']:g}% of cropland under drought stress (10 days to {c['asi_date']}). Warning at 25% or more, Watch at 10–25%. Season rainfall since 1 Mar: {c['rain_season_pct']}% of normal.",
+    dl = dry_level(c)
+    dry_basis = ("FAO publishes no rainfall series for this county, so dryness can't be assessed from rainfall; see crop stress."
+                 if dl == "No data" else
+                 f"Rainfall (FAO satellite estimate) in the 30 days to {c['rain_to']}: {c['rain_30d_mm']} mm, {c['rain_30d_pct']}% of normal; season since 1 Mar: {c['rain_season_pct']}% of normal. "
+                 "Warning when the last 30 days are under 60% of normal and the season under 90%; Watch when the last 30 days are under 80%. Provisional thresholds.")
+    watch.append({"county": p, "dryness": dl, "dryness_basis": dry_basis,
+      "crop_stress": c["level"],
+      "crop_stress_basis": f"FAO Agricultural Stress Index: {c['asi_pct']:g}% of cropland under drought stress (10 days to {c['asi_date']}). Covers cropland only, not forest or other land. Warning at 25% or more, Watch at 10–25%.",
       "flood": "Watch" if p in FLOOD_WATCH else "Low",
       "flood_basis": ("Heavy rain forecast for parts of western Liberia (NOAA/FEWS NET, 29 Oct–4 Nov) and AGRHYMET's coastal excess-rain signal." if p in FLOOD_WATCH else "No heavy-rain signal in current bulletins."),
       "heat": "Watch", "heat_basis": "Warmer-than-normal temperatures forecast across West Africa (AGRHYMET Aug–Oct update).",
-      "confidence": "Dryness high (FAO index); flood and heat low"})
+      "confidence": "Dryness medium (satellite rainfall); crop stress high (FAO index); flood and heat low"})
 json.dump(county, open(f"{OUT}/fao_county.json", "w"), ensure_ascii=False)
 json.dump(rain_rows, open(f"{OUT}/fao_rain.json", "w"), ensure_ascii=False)
 json.dump(ann_rows, open(f"{OUT}/fao_asi_annual.json", "w"), ensure_ascii=False)

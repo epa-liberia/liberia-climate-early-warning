@@ -17,8 +17,8 @@
   "file": "data/county_watch.json",
   "title": "County hazard watch",
   "description": "Dryness level per county from FAO's Agricultural Stress Index (Warning at 25%+ of cropland stressed, Watch at 10–25%); flood and heat levels are Claude's reading of NOAA/FEWS NET and AGRHYMET bulletins.",
-  "updated": "2026-12-07T09:01:29Z",
-  "sha": "5ff8bb5038a9e2aa"
+  "updated": "2026-12-10T20:27:27Z",
+  "sha": "a1ff0ff13d2e9f54"
  },
  "district_pop": {
   "file": "data/district_pop.json",
@@ -178,8 +178,8 @@
   "file": "data/faq.json",
   "title": "El Niño assistant: approved answers",
   "description": "Questions and answers the El Niño assistant draws on (draft, pending EPA review).",
-  "updated": "2026-11-12T20:30:00Z",
-  "sha": "36450e0b885c8733"
+  "updated": "2026-12-10T20:27:27Z",
+  "sha": "62762ceac29e6890"
  },
  "heat_baseline": {
   "file": "data/heat_baseline.json",
