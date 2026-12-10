@@ -17,8 +17,8 @@
   "file": "data/county_watch.json",
   "title": "County hazard watch",
   "description": "Dryness level per county from FAO's Agricultural Stress Index (Warning at 25%+ of cropland stressed, Watch at 10–25%); flood and heat levels are Claude's reading of NOAA/FEWS NET and AGRHYMET bulletins.",
-  "updated": "2026-12-10T20:27:27Z",
-  "sha": "a1ff0ff13d2e9f54"
+  "updated": "2026-12-10T20:47:29Z",
+  "sha": "775237fa04c4778f"
  },
  "district_pop": {
   "file": "data/district_pop.json",
@@ -52,15 +52,15 @@
   "file": "data/fao_county.json",
   "title": "FAO drought indicators by county",
   "description": "Latest FAO ASIS Agricultural Stress Index, Vegetation Health Index and satellite rainfall (since 1 March and last 30 days, vs long-term average) for each county.",
-  "updated": "2026-12-07T09:01:29Z",
-  "sha": "09e576d8f47db386"
+  "updated": "2026-12-10T20:47:29Z",
+  "sha": "997d2dce7d0e72bb"
  },
  "fao_map": {
   "file": "data/fao_map.json",
   "title": "FAO crop stress map (1 km)",
   "description": "FAO ASIS Agricultural Stress Index for Liberia's cropland at 1 km, last 12 ten-day periods, plus Historic Agricultural Drought Frequency (1984–2025), as images built from FAO's map service.",
-  "updated": "2026-12-07T09:01:29Z",
-  "sha": "c236565346092960"
+  "updated": "2026-12-10T20:47:29Z",
+  "sha": "6ac7b1f8017c37e3"
  },
  "fao_map_areas": {
   "file": "data/fao_map_areas.json",
