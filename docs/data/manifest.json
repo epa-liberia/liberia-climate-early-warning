@@ -215,5 +215,19 @@
   "description": "Each VIIRS NOAA-20 fire detection in Liberia in the last 7 days (NASA FIRMS), with date and fire radiative power.",
   "updated": "2026-12-10T21:00:30Z",
   "sha": "f6e12e8ac5b57cb0"
+ },
+ "assets_areas": {
+  "file": "data/assets_areas.json",
+  "title": "Elements at risk in river flood zones",
+  "description": "Mapped buildings, health facilities, schools, bridges, roads, power lines, substations, power towers and telecom towers per county, district and clan, in total and inside the 1-in-10, 100 and 500-year river flood zones (OpenStreetMap, Overture Maps, JRC).",
+  "updated": "2026-12-10T22:56:38Z",
+  "sha": "3eb7a22dc1e89915"
+ },
+ "assets_points": {
+  "file": "data/assets_points.json",
+  "title": "Facilities in river flood zones",
+  "description": "Health facilities, schools, bridges, substations and telecom towers from OpenStreetMap that fall in a river flood zone, with the zone's depth class.",
+  "updated": "2026-12-10T22:56:38Z",
+  "sha": "87b67e850ee297ee"
  }
 }
