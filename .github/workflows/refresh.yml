@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "Which refresh to run: ocean, noaa, fao, heat, fire, fire_baseline, assets, coastal_probe or all"
+        description: "Which refresh to run: ocean, noaa, fao, heat, fire, fire_baseline, assets or all"
         default: "all"
 
 permissions:
@@ -76,10 +76,6 @@ jobs:
         run: |
           pip install osmium duckdb
           mkdir -p /tmp/assets && python3 scripts/build_assets.py docs/data /tmp/assets
-      - name: Coastal data lookup (one-off)
-        if: steps.pick.outputs.job == 'coastal_probe'
-        continue-on-error: true
-        run: mkdir -p /tmp/coastal && python3 scripts/probe_coastal.py docs/data /tmp/coastal
       - name: Check data and stamp what changed
         run: python3 scripts/update_manifest.py
       - name: Rebuild the page
