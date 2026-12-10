@@ -7,13 +7,14 @@ on:
     - cron: "23 7 * * 1"    # FAO drought data and 1 km crop stress map, Mondays 07:23
     - cron: "17 6 * * *"    # Heat index by district, daily 06:17
     - cron: "47 16 * * *"   # Satellite fire activity (NASA FIRMS), daily 16:47, after the afternoon passes
+    - cron: "29 3 2 * *"    # Elements at risk in flood zones (OpenStreetMap, Overture buildings), monthly on the 2nd
   push:
     branches: [main]
     paths: ["scripts/build_heat.py"]   # a change to the heat script runs the heat refresh once
   workflow_dispatch:
     inputs:
       job:
-        description: "Which refresh to run: ocean, noaa, fao, heat, fire, fire_baseline or all"
+        description: "Which refresh to run: ocean, noaa, fao, heat, fire, fire_baseline, assets or all"
         default: "all"
 
 permissions:
@@ -43,6 +44,7 @@ jobs:
             "23 7 * * 1") J=fao ;;
             "17 6 * * *") J=heat ;;
             "47 16 * * *") J=fire ;;
+            "29 3 2 * *") J=assets ;;
           esac
           [ "${{ github.event_name }}" = "push" ] && J=heat
           echo "job=${J:-all}" >> "$GITHUB_OUTPUT"
@@ -68,6 +70,12 @@ jobs:
         if: steps.pick.outputs.job == 'fire_baseline'
         continue-on-error: true
         run: python3 scripts/build_fire.py docs/data baseline
+      - name: Elements at risk in flood zones
+        if: steps.pick.outputs.job == 'assets'
+        continue-on-error: true   # keeps assets_status.json, which says what went wrong
+        run: |
+          pip install osmium duckdb
+          mkdir -p /tmp/assets && python3 scripts/build_assets.py docs/data /tmp/assets
       - name: Check data and stamp what changed
         run: python3 scripts/update_manifest.py
       - name: Rebuild the page
