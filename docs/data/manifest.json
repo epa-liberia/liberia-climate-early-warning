@@ -178,8 +178,8 @@
   "file": "data/faq.json",
   "title": "El Niño assistant: approved answers",
   "description": "Questions and answers the El Niño assistant draws on (draft, pending EPA review).",
-  "updated": "2026-12-10T20:27:27Z",
-  "sha": "62762ceac29e6890"
+  "updated": "2026-12-10T20:45:34Z",
+  "sha": "be524cb182f8b6f7"
  },
  "heat_baseline": {
   "file": "data/heat_baseline.json",

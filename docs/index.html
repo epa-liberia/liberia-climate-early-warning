@@ -313,7 +313,7 @@ html, body { overflow-x: clip; }
         <div class="lm-card lm-accent" id="tile-warn">
           <p class="lm-tile-label">Counties under dryness warning</p>
           <span class="lm-big" data-draw="tile_warn" data-source="county_counts" data-field="counties" data-where="level=Warning">—</span>
-          <p class="lm-tile-foot">Of 15 · rainfall against normal (FAO)</p>
+          <p class="lm-tile-foot">Of 15 · rainfall index (SPI) from FAO data</p>
         </div>
         <div class="lm-card lm-accent" id="tile-exposed">
           <p class="lm-tile-label">People in dryness-warning counties</p>
@@ -330,8 +330,8 @@ html, body { overflow-x: clip; }
     <div class="lm-grid2">
       <div class="lm-card lm-section" id="overview-map">
         <h2>Dryness watch by county</h2>
-        <p class="lm-note">Rainfall in the last 30 days and since March, against normal (FAO satellite estimate). Click a county to open its details on the Hazard Map.</p>
-        <ul class="lm-legend" aria-hidden="true"><li><span data-level="Warning"></span>Warning</li><li><span data-level="Watch"></span>Watch</li><li><span data-level="Low"></span>Low</li><li><span style="background:var(--color-border-line)"></span>No rainfall data</li></ul>
+        <p class="lm-note">Standardized Precipitation Index for the last 90 and 30 days, the WMO-recommended drought measure, from FAO satellite rainfall since 1989. Click a county to open its details on the Hazard Map.</p>
+        <ul class="lm-legend" aria-hidden="true"><li><span data-level="Warning"></span>Warning</li><li><span data-level="Watch"></span>Watch</li><li><span data-level="Low"></span>Low</li><li><span style="background:var(--color-border-line)"></span>Dry season or no data</li></ul>
         <div class="lm-chart lm-map" data-draw="overview_map" data-source="counties county_watch" style="min-height:300px"></div>
       </div>
       <div class="lm-card lm-section" id="overview-next">
@@ -452,7 +452,7 @@ html, body { overflow-x: clip; }
   <!-- HAZARD MAP -->
   <section class="lm-page" id="hazards" role="tabpanel" hidden>
     <div class="lm-pagehead"><h2>Hazard Map</h2><p>Dryness, flood exposure, heat and windstorms for every county, district and clan, with the people living there.</p></div>
-    <details class="lm-info"><summary><span><b>EPA working assessment, not an official LiMet or NDMA warning.</b> Click a county, then a district, to drill down to clan level. <span class="lm-more">How this is calculated</span></span></summary><p>Dryness levels come from rainfall against normal for each county (FAO satellite rainfall estimate). Crop stress, a separate layer, is FAO's Agricultural Stress Index, which covers cropland only (see the Drought &amp; Crops tab). Flood exposure levels come from the share of people living in the 1-in-100-year river flood zone (JRC Copernicus flood maps with 2022 census population), calculated for every county, district and clan. Heat levels are EPA's working reading of NOAA/FEWS NET and AGRHYMET regional bulletins. None of these is an official LiMet or NDMA warning. Click a county, then a district, to drill down to clan level; for heat, district and clan areas inherit their county's level until local data is added.</p></details>
+    <details class="lm-info"><summary><span><b>EPA working assessment, not an official LiMet or NDMA warning.</b> Click a county, then a district, to drill down to clan level. <span class="lm-more">How this is calculated</span></span></summary><p>Dryness levels come from the Standardized Precipitation Index (SPI), the WMO-recommended drought index, worked out from FAO satellite rainfall for each county. Crop stress, a separate layer, is FAO's Agricultural Stress Index, which covers cropland only (see the Drought &amp; Crops tab). Flood exposure levels come from the share of people living in the 1-in-100-year river flood zone (JRC Copernicus flood maps with 2022 census population), calculated for every county, district and clan. Heat levels are EPA's working reading of NOAA/FEWS NET and AGRHYMET regional bulletins. None of these is an official LiMet or NDMA warning. Click a county, then a district, to drill down to clan level; for heat, district and clan areas inherit their county's level until local data is added.</p></details>
     <div class="lm-mapgrid lm-fsable" id="hz-mapgrid">
       <div class="lm-card lm-mapcard">
         <div class="lm-maptool"><button type="button" class="lm-btn" data-fs="hz-mapgrid" aria-label="Full screen map" title="Full screen">⛶</button></div>
@@ -754,7 +754,7 @@ html, body { overflow-x: clip; }
       <div class="lm-cards">
         <div><h3>Niño 3.4</h3><p>Sea temperature anomaly in the central-east equatorial Pacific, the main region used to track El Niño.</p></div>
         <div><h3>RONI</h3><p>NOAA's official index since Feb 2026: Niño 3.4 minus tropical-average warming, as a 3-month mean. El Niño is +0.5 °C or more. Weak 0.5–0.9, moderate 1.0–1.4, strong 1.5–1.9, very strong 2.0+.</p></div>
-        <div><h3>Warning / Watch / Low</h3><p>Dryness: rainfall against normal (FAO satellite estimate). Warning when the last 30 days are under 60% of normal and the season since March under 90%; Watch when the last 30 days are under 80% (provisional). Crop stress: FAO Agricultural Stress Index, the share of cropland (not forest or other land) under drought stress (Warning 25% or more, Watch 10–25%). Flood exposure: share of people in the 1-in-100-year river flood zone (Warning 10% or more, Watch 3–10%). Heat, by district: the heat index (temperature and humidity together, NOAA formula) forecast for the next 7 days, against the place’s own normal (90th percentile for the month, 2011–2025). Watch when it is unusually hot for the place on 2 or more days, or reaches 41 °C (NOAA “Danger”); Warning when both happen on 2 or more days. A county takes the level reached by districts holding at least 25% of its residents. Provisional thresholds, to be agreed with LiMet and the Ministry of Health.</p></div>
+        <div><h3>Warning / Watch / Low</h3><p>Dryness: the Standardized Precipitation Index (SPI), the drought index recommended by the World Meteorological Organization, from FAO satellite rainfall (1991–2020 normal). It compares rain with each county's own history, so a shortfall means the same in wet Sinoe and drier Lofa. Warning when the 90-day SPI is −1.5 or lower (severely dry); Watch when the 90-day SPI is −1.0 or lower (moderately dry) or the 30-day SPI −2.0 or lower (an extremely dry month), as in the European Drought Observatory. Where normal 90-day rain is under 150 mm (the dry season), a shortfall is not treated as drought. Crop stress: FAO Agricultural Stress Index, the share of cropland (not forest or other land) under drought stress (Warning 25% or more, Watch 10–25%). Flood exposure: share of people in the 1-in-100-year river flood zone (Warning 10% or more, Watch 3–10%). Heat, by district: the heat index (temperature and humidity together, NOAA formula) forecast for the next 7 days, against the place’s own normal (90th percentile for the month, 2011–2025). Watch when it is unusually hot for the place on 2 or more days, or reaches 41 °C (NOAA “Danger”); Warning when both happen on 2 or more days. A county takes the level reached by districts holding at least 25% of its residents. Provisional thresholds, to be agreed with LiMet and the Ministry of Health.</p></div>
       </div>
     </div>
     <div class="lm-card lm-section" id="data-catalogue">
@@ -817,7 +817,7 @@ window.LM = {
   fmtC: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' °C',
   fmtDate: (s) => d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z')),
   series: { '2026': 'var(--lm-c2)', '2015': 'var(--lm-c1)', '1997': '#E3A008', '2023': 'var(--lm-c3)', 'Niño 1+2': 'var(--lm-c2)', 'Niño 3': '#E3A008', 'Niño 3.4': 'var(--lm-c1)', 'Niño 4': 'var(--lm-c3)' },
-  levelColor: { Warning: 'var(--lv-warn)', Watch: 'var(--lv-watch)', Low: 'var(--lv-low)', 'No data': 'var(--color-border-line)' },
+  levelColor: { Warning: 'var(--lv-warn)', Watch: 'var(--lv-watch)', Low: 'var(--lv-low)', 'Dry season': 'var(--color-border-line)', 'No data': 'var(--color-border-line)' },
   isEvents: (h) => h === 'windstorm',
   evColor: (n) => !n ? 'var(--color-border-line)' : n === 1 ? '#f2a3b0' : n === 2 ? '#df5871' : '#BF0A30',
   hazardName: { dryness: 'Dryness (rainfall)', crop_stress: 'Crop stress (FAO, cropland only)', flood: 'Flood exposure', heat: 'Heat', windstorm: 'Windstorm (recorded events)', ws100: 'Average wind speed, 100 m', ws50: 'Average wind speed, 50 m', ws10: 'Average wind speed, 10 m', pd100: 'Average wind power, 100 m', pd50: 'Average wind power, 50 m', pd10: 'Average wind power, 10 m' },
@@ -1422,7 +1422,7 @@ dash.draw('county_rows', (tb) => {
   tb.replaceChildren();
   if (d.status !== 'ok') return;
   const pop = new Map(((cp.status === 'ok' && cp.data) || []).map((x) => [x.county, x.pop2022]));
-  const order = { Warning: 0, Watch: 1, Low: 2, 'No data': 3 };
+  const order = { Warning: 0, Watch: 1, Low: 2, 'Dry season': 3, 'No data': 4 };
   d.data.slice().sort((a, b) => (order[a.dryness] - order[b.dryness]) || a.county.localeCompare(b.county)).forEach((r) => {
     const tr = document.createElement('tr');
     tr.setAttribute('data-key', encodeURIComponent(r.county));
