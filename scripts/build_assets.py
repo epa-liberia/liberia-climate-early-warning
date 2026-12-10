@@ -77,7 +77,7 @@ try:
         if a in ("school", "college", "university", "kindergarten"): return "schools"
         if pw == "substation": return "substations"
         if pw == "tower": return "power_towers"
-        if mm in ("mast", "tower", "communications_tower") and (tags.get("tower:type") == "communication" or any(k.startswith("communication") for k in tags.keys()) or mm == "communications_tower"): return "telecom"
+        if mm in ("mast", "tower", "communications_tower") and (tags.get("tower:type") == "communication" or any(t.k.startswith("communication") for t in tags) or mm == "communications_tower"): return "telecom"
         if tags.get("telecom") in ("exchange", "data_center"): return "telecom"
         return None
     LABEL = {"health": "Health facility", "schools": "School", "substations": "Substation", "telecom": "Telecom tower", "bridges": "Bridge"}
