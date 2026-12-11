@@ -1,1 +1,1 @@
-{"run":"2026-12-10T20:59Z","mode":"daily","notes":[],"source":"https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Northern_and_Central_Africa_7d.csv","period":["2026-12-04","2026-12-10"],"detections":87,"counties":{"Warning":["Bong"],"Watch":["Nimba"]}}
+{"run":"2026-12-11T18:09Z","mode":"daily","notes":[],"source":"https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Northern_and_Central_Africa_7d.csv","period":["2026-12-05","2026-12-11"],"detections":77,"counties":{"Warning":[],"Watch":["Bong"]}}
