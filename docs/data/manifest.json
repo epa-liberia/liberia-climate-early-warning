@@ -206,15 +206,15 @@
   "file": "data/fire_areas.json",
   "title": "Fire activity by county and district",
   "description": "Fires detected by NASA's VIIRS satellites (375 m) in the last 7 days per county and district, against the same week in 2012–2025, with provisional levels.",
-  "updated": "2026-12-14T06:47:58Z",
-  "sha": "6622506742692775"
+  "updated": "2026-12-15T13:02:46Z",
+  "sha": "9f32368dd2339459"
  },
  "fire_points": {
   "file": "data/fire_points.json",
   "title": "Fire detections, last 7 days",
   "description": "Each VIIRS NOAA-20 fire detection in Liberia in the last 7 days (NASA FIRMS), with date and fire radiative power.",
-  "updated": "2026-12-14T06:47:58Z",
-  "sha": "36a57852a6bcadba"
+  "updated": "2026-12-15T13:02:46Z",
+  "sha": "509d2398a0e2815d"
  },
  "assets_areas": {
   "file": "data/assets_areas.json",
