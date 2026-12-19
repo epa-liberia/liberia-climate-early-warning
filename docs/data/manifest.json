@@ -192,15 +192,15 @@
   "file": "data/heat_areas.json",
   "title": "Heat index by county and district",
   "description": "Highest heat index (temperature and humidity together) in the past 7 and next 7 days for every district, with provisional heat levels; counties by the share of residents in districts at each level. Open-Meteo weather models, NOAA heat index.",
-  "updated": "2026-12-18T12:51:51Z",
-  "sha": "fd4fcbeb325c01ca"
+  "updated": "2026-12-19T12:16:00Z",
+  "sha": "bc350b0c3746e6f2"
  },
  "heat_daily": {
   "file": "data/heat_daily.json",
   "title": "Daily heat index by district",
   "description": "Each district's highest hourly heat index for each of the past 7 and next 7 days (Open-Meteo weather models, NOAA heat index).",
-  "updated": "2026-12-18T12:51:51Z",
-  "sha": "b7508a8441ba71d7"
+  "updated": "2026-12-19T12:16:00Z",
+  "sha": "9e457e69d253eaa0"
  },
  "fire_areas": {
   "file": "data/fire_areas.json",
