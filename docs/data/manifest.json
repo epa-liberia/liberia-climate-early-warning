@@ -59,8 +59,8 @@
   "file": "data/fao_map.json",
   "title": "FAO crop stress map (1 km)",
   "description": "FAO ASIS Agricultural Stress Index for Liberia's cropland at 1 km, last 12 ten-day periods, plus Historic Agricultural Drought Frequency (1984–2025), as images built from FAO's map service.",
-  "updated": "2026-12-14T09:54:47Z",
-  "sha": "1a6b147a013e9cbd"
+  "updated": "2026-12-21T17:00:53Z",
+  "sha": "807ae5635b5ea9d4"
  },
  "fao_map_areas": {
   "file": "data/fao_map_areas.json",
