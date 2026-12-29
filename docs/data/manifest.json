@@ -38,8 +38,8 @@
   "file": "data/enso_status.json",
   "title": "NOAA ENSO status",
   "description": "ENSO alert status, synopsis and dates from CPC's latest monthly ENSO Diagnostic Discussion, with the latest RONI season and weekly reading dates.",
-  "updated": "2026-12-21T23:50:55Z",
-  "sha": "db2ac1e999a903c9"
+  "updated": "2026-12-29T01:18:00Z",
+  "sha": "18a3ea60545665d1"
  },
  "fao_asi_annual": {
   "file": "data/fao_asi_annual.json",
@@ -94,8 +94,8 @@
   "file": "data/nino_regions.json",
   "title": "Weekly Niño region anomalies",
   "description": "Latest weekly sea-surface temperature anomaly per Niño region (OISST v2.1, 1991–2020 base), from CPC's wksst9120.for.",
-  "updated": "2026-12-21T23:50:55Z",
-  "sha": "b69772508e9ad27c"
+  "updated": "2026-12-29T01:18:00Z",
+  "sha": "0680446c44ed9d6d"
  },
  "ocean_pacific": {
   "file": "data/ocean_pacific.json",
