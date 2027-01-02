@@ -101,15 +101,15 @@
   "file": "data/ocean_pacific.json",
   "title": "Ocean warmth, Pacific to Gulf of Guinea",
   "description": "Last 30 days of NASA GHRSST MUR sea-surface temperature anomaly images (120°E–20°E, 25°S–25°N) with a 1° grid of values decoded from NASA's colour table.",
-  "updated": "2027-01-01T13:54:36Z",
-  "sha": "b0db919d621cd9a2"
+  "updated": "2027-01-02T12:34:44Z",
+  "sha": "2f07d93bf8388b2e"
  },
  "ocean_wafrica": {
   "file": "data/ocean_wafrica.json",
   "title": "Ocean warmth, Liberia and Gulf of Guinea",
   "description": "Last 30 days of NASA GHRSST MUR sea-surface temperature anomaly images (25°W–15°E, 5°S–20°N) with a 0.25° grid of values decoded from NASA's colour table.",
-  "updated": "2027-01-01T13:54:36Z",
-  "sha": "80dda24ecef61550"
+  "updated": "2027-01-02T12:34:44Z",
+  "sha": "7550fe58b76b7ef9"
  },
  "outlook": {
   "file": "data/outlook.json",
@@ -122,8 +122,8 @@
   "file": "data/rain_wafrica.json",
   "title": "Rainfall, Liberia and Gulf of Guinea",
   "description": "Last 30 days of NASA GPM IMERG daily precipitation-rate images (25°W–15°E, 5°S–20°N) with a 0.25° grid of values decoded from NASA's colour table.",
-  "updated": "2027-01-01T13:54:36Z",
-  "sha": "495753d594b38f65"
+  "updated": "2027-01-02T12:34:44Z",
+  "sha": "5602d34f26cf0d3c"
  },
  "roni": {
   "file": "data/roni.json",
